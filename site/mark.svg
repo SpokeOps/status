@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 19 157 157" fill="none">
+<defs>
+<linearGradient id="sp" gradientUnits="userSpaceOnUse" x1="60" y1="62" x2="128" y2="130"><stop offset="0.12" stop-color="#1466ff"/><stop offset="0.5" stop-color="#4d73fa"/><stop offset="0.78" stop-color="#624af9"/></linearGradient>
+<linearGradient id="ou" gradientUnits="userSpaceOnUse" x1="96" y1="27" x2="29" y2="113"><stop offset="0.35" stop-color="#1466ff"/><stop offset="1" stop-color="#4d73fa"/></linearGradient>
+<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="22" y1="136" x2="164" y2="76"><stop offset="0.04" stop-color="#1466ff"/><stop offset="0.45" stop-color="#7a4dfb"/></linearGradient>
+<linearGradient id="mn" gradientUnits="userSpaceOnUse" x1="150" y1="45" x2="170" y2="65"><stop offset="0.2" stop-color="#1466ff"/><stop offset="1" stop-color="#624af9"/></linearGradient>
+<mask id="ko" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="192"><rect width="192" height="192" fill="#fff"/><path d="M50 103C48 105 41 110 37 113C33 116 29 120 26 124C23 128 20 132 19 136C18 140 18 143 20 145C22 147 25 149 30 150C35 151 44 151 50 150.5C56 150 61 149 66 147C71 145 77 143 82 141C87 139 93 137 98 135C103 133 109 130 114 127C119 124 125 121 130 117C135 113 141 109 146 105C151 101 155 96 158 92C161 88 165 81 166 78C167 75 165 74 165 73C164 74 161 76 159 79C157 82 156 87 152 91C148 95 143 98 138 102C133 106 127 110 122 113C117 116 111 118 106 121C101 124 95 127 90 129C85 131 79 134 74 135C69 136 63 137 58 138C53 139 46 140 42 139C38 138 36 137 35 135C34 133 34 129 35 125C36 121 40 117 42 113C44 109 49 105 50 103Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/></mask>
+</defs>
+<path d="M139.4 42.4A69 69 0 0 0 29.1 112.7" stroke="url(#ou)" stroke-width="8" stroke-linecap="round"/>
+<circle cx="94.5" cy="96.5" r="37.5" fill="url(#sp)" mask="url(#ko)"/>
+<path d="M64.7 157.5A69 69 0 0 0 160.4 120.7" stroke="#a648fd" stroke-width="8" stroke-linecap="round"/>
+<path d="M50 103C48 105 41 110 37 113C33 116 29 120 26 124C23 128 20 132 19 136C18 140 18 143 20 145C22 147 25 149 30 150C35 151 44 151 50 150.5C56 150 61 149 66 147C71 145 77 143 82 141C87 139 93 137 98 135C103 133 109 130 114 127C119 124 125 121 130 117C135 113 141 109 146 105C151 101 155 96 158 92C161 88 165 81 166 78C167 75 165 74 165 73C164 74 161 76 159 79C157 82 156 87 152 91C148 95 143 98 138 102C133 106 127 110 122 113C117 116 111 118 106 121C101 124 95 127 90 129C85 131 79 134 74 135C69 136 63 137 58 138C53 139 46 140 42 139C38 138 36 137 35 135C34 133 34 129 35 125C36 121 40 117 42 113C44 109 49 105 50 103Z" fill="url(#rg)"/>
+<path d="M130 68L143.5 64.2" stroke="#1466ff" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="160.3" cy="55.3" r="11.6" fill="url(#mn)"/>
+</svg>

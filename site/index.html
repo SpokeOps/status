@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SpokeOps status</title>
+    <meta name="description" content="Whether the SpokeOps website, API and sign-in answer right now, and the outages of the past 90 days." />
+    <link rel="canonical" href="https://status.spokeops.cloud/" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin-v10.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="status.css" />
+    <script type="module" src="status.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="col bar">
+        <a class="brand" href="https://www.spokeops.cloud/"><img src="mark.svg" width="30" height="30" alt="" />SpokeOps</a>
+        <a class="mail" href="mailto:support@spokeops.cloud">support@spokeops.cloud</a>
+      </div>
+      <div class="col hero">
+        <p class="crumb">Status</p>
+        <h1 id="headline" aria-live="polite">SpokeOps status</h1>
+        <p class="sub" id="checked">Loading the last check</p>
+        <noscript><p class="sub">Turn on JavaScript to see the checks, or write to support@spokeops.cloud.</p></noscript>
+      </div>
+    </header>
+    <main class="col">
+      <section id="now" class="notes" aria-label="What is going on" hidden></section>
+      <ul id="parts" class="parts"></ul>
+      <section id="outages" hidden>
+        <h2>Outages</h2>
+        <div class="list"></div>
+      </section>
+      <section id="before" class="notes" hidden>
+        <h2>Notes</h2>
+        <div class="list"></div>
+      </section>
+    </main>
+    <footer class="col foot">
+      <a href="https://www.spokeops.cloud/">spokeops.cloud</a>
+      <a href="https://www.spokeops.cloud/docs/get-help">Get help</a>
+    </footer>
+  </body>
+</html>

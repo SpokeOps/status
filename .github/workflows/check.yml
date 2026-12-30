@@ -1,0 +1,46 @@
+name: Check
+
+on:
+  schedule:
+    # Every 5 minutes, the most GitHub allows, away from the full hour when its queue is longest.
+    - cron: "3-59/5 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # status.json on the branch `data`
+  issues: write # the outage's issue
+  actions: write # keeps this schedule switched on
+  pages: write
+  id-token: write
+
+concurrency:
+  group: check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ask the website, the API and sign-in
+        run: node check.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELL: ${{ vars.TELL }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Say what went wrong
+        if: hashFiles('trouble') != ''
+        run: cat trouble; exit 1
