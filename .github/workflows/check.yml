@@ -2,7 +2,8 @@ name: Check
 
 on:
   schedule:
-    # Every 5 minutes, the most GitHub allows, away from the full hour when its queue is longest.
+    # Every check asks for the one after it (the job `next`). GitHub's own schedule comes late or not at all when it is
+    # busy, so it only starts the row again when it broke.
     - cron: "3-59/5 * * * *"
   push:
     branches: [main]
@@ -15,14 +16,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: check
-  cancel-in-progress: false
-
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: check
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -44,3 +44,28 @@ jobs:
       - name: Say what went wrong
         if: hashFiles('trouble') != ''
         run: cat trouble; exit 1
+
+  # The environment `pause` holds this job for 4 minutes, on no machine. Only the newest run asks, so there is one row of
+  # checks however many were started by a commit, by hand or by the schedule.
+  next:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: pause
+      deployment: false
+    permissions:
+      actions: write
+    steps:
+      - name: Ask for the next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # Without its timer the environment holds nothing: never sooner than 200 seconds after this run began.
+          began=$(date -d "$(gh run view "$GITHUB_RUN_ID" -R "$REPO" --json createdAt --jq .createdAt)" +%s)
+          rest=$((began + 200 - $(date +%s)))
+          if [ "$rest" -gt 0 ]; then sleep "$rest"; fi
+          newest=$(gh run list -R "$REPO" -w check.yml -L 1 --json databaseId --jq '.[0].databaseId')
+          if [ "$newest" = "$GITHUB_RUN_ID" ]; then gh workflow run check.yml -R "$REPO"; else echo "run $newest goes on"; fi

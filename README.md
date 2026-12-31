@@ -2,9 +2,10 @@
 
 Whether SpokeOps answers, seen from outside. GitHub runs it: nothing here depends on SpokeOps' own servers or their bill.
 
-- `check.mjs` asks the website, the API and sign-in every 5 minutes (`.github/workflows/check.yml`). A part that doesn't
-  answer is asked again after 2 minutes. When both fail, an issue opens and GitHub mails everyone who watches this repository.
-  It closes itself when everything answers again.
+- `check.mjs` asks the website, the API and sign-in every 5 minutes (`.github/workflows/check.yml`: each check starts the
+  next one, and GitHub's schedule starts the row again when it broke). A part that doesn't answer is asked again after
+  2 minutes. When both fail, an issue opens and GitHub mails everyone who watches this repository. It closes itself when
+  everything answers again.
 - `site/` is the page. The checks' numbers (`status.json`: now, 90 days, outages) live on the branch `data`.
 - `node --test test/*.test.mjs` tests both. No packages, no secret.
 
@@ -34,6 +35,7 @@ From 2:05 PM to 2:40 PM Central, new runs started up to 20 minutes late. No run 
    and variables, Actions, Variables, `TELL` = their GitHub login (several with commas).
 4. Settings, Pages, Custom domain: `status.spokeops.cloud`. Then at the domain's DNS a CNAME record, `status` to
    `spokeops.github.io`. When GitHub offers it (up to a day), tick **Enforce HTTPS**.
-5. Actions, Check, **Run workflow**. The page is up when it is green.
+5. Settings, Environments: a new one named `pause` with a wait timer of 4 minutes.
+6. Actions, Check, **Run workflow**. The page is up when it is green.
 
 To hear an alarm on a phone: the GitHub app, signed in as that login, with its push notifications on.
